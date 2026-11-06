@@ -72,4 +72,4 @@ sentiment-app/
 | Rôle | Nom | Identifiant GitHub | Travail de la semaine 1 |
 | --- | --- | --- | --- |
 | Membre A | Aadoud Anass | anass0031 | |
-| Membre B | [Nom 2] | [@login] | |
+| Membre B | anass aadoud | anassAadoud | |
