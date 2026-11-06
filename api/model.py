@@ -1,21 +1,16 @@
 """Raccord entre l'API et le modèle entraîné au TP2.
 
 L'API n'entraîne rien et ne connaît pas scikit-learn : elle appelle la fonction
-predict() de src/predict.py, qui charge models/sentiment.joblib une seule fois.
+predict() du paquet sentiment_app (TP6), qui charge models/sentiment.joblib une seule fois.
 
 TP4 : sous SEUIL_ABSTENTION, l'API s'abstient (INDETERMINE) au lieu de deviner ;
 les étiquettes du modèle passent par une correspondance explicite, vérifiée au démarrage.
 """
-import sys
-from pathlib import Path
 from typing import TypedDict
 
 from api.schemas import Label
-
-RACINE = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(RACINE / "src"))
-from predict import charger_modele  # noqa: E402  (fonctions du TP2)
-from predict import predict as _predict  # noqa: E402
+from sentiment_app.predict import charger_modele
+from sentiment_app.predict import predict as _predict
 
 # Seuil choisi avec python src/courbe_seuil.py (voir docs/semaine4.md).
 SEUIL_ABSTENTION = 0.60

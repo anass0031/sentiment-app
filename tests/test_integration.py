@@ -3,7 +3,6 @@
 Les tests du TP3 vérifient des réponses ; ceux-ci vérifient le démarrage de l'API
 et son comportement quand le modèle manque ou tombe en panne.
 """
-import sys
 from pathlib import Path
 
 import pytest
@@ -40,8 +39,7 @@ def test_refus_de_demarrer_sans_modele(monkeypatch, tmp_path):
     from fastapi.testclient import TestClient
 
     from api.main import app
-
-    predict = sys.modules["predict"]  # le module du TP2, importé par api.model
+    from sentiment_app import predict  # le module que l'API utilise vraiment
     monkeypatch.setattr(predict, "MODELE", tmp_path / "absent.joblib")
     predict.charger_modele.cache_clear()  # sinon le modèle déjà chargé resterait en mémoire
     try:
