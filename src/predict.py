@@ -8,26 +8,34 @@ Usage :
 import sys
 from functools import lru_cache
 from pathlib import Path
+from typing import Any, TypedDict
 
 import joblib
 
 MODELE = Path(__file__).resolve().parents[1] / "models" / "sentiment.joblib"
 
 
+class Resultat(TypedDict):
+    """Ce que renvoie predict() : l'étiquette du modèle et sa confiance (typé au TP4)."""
+
+    label: str
+    score: float
+
+
 @lru_cache(maxsize=1)
-def charger_modele():
+def charger_modele() -> Any:
     """Chargé une seule fois par processus, pas à chaque appel."""
     if not MODELE.exists():
         raise FileNotFoundError("models/sentiment.joblib absent : lancez python src/train.py")
     return joblib.load(MODELE)
 
 
-def predict(texte: str) -> dict:
+def predict(texte: str) -> Resultat:
     """Renvoie {'label': 'positive'|'negative', 'score': float}."""
     if not isinstance(texte, str) or not texte.strip():
         raise ValueError("texte vide")
     pipeline = charger_modele()
-    etiquette = pipeline.predict([texte])[0]
+    etiquette = str(pipeline.predict([texte])[0])
     score = float(pipeline.predict_proba([texte]).max())
     return {"label": etiquette, "score": round(score, 4)}
 

@@ -1,1 +1,21 @@
 text,attendu,difficulte,erreur_connue
+"Livraison en 48 heures et produit exactement comme sur la photo",POSITIVE,,
+"Article arrivé abîmé, le carton était éventré",NEGATIVE,,
+"Très bon rapport qualité prix, je recommande",POSITIVE,,
+"Remboursement toujours pas reçu après trois semaines",NEGATIVE,,
+"Service client réactif, problème réglé en une journée",POSITIVE,,
+"La notice est incompréhensible et il manque deux vis",NEGATIVE,,
+"Taille parfaite et tissu agréable, ma fille l'adore",POSITIVE,,
+"Produit de mauvaise qualité, cassé au bout d'une semaine",NEGATIVE,,
+"Excellent produit, conforme et solide",POSITIVE,,
+"Colis perdu et aucune réponse du vendeur",NEGATIVE,,
+"Je ne suis pas déçu, bien au contraire",POSITIVE,négation,
+"Pas du tout conforme à la description",NEGATIVE,négation,sac de mots : « pas du tout » n'inverse rien et « conforme » pèse positif
+"Rien à redire, tout était parfait",POSITIVE,négation,
+"Super, encore un colis arrivé en retard, merci beaucoup",NEGATIVE,ironie,ironie non perçue : « super » et « merci » pèsent plus que « retard »
+"Bravo pour l'emballage, le vase est arrivé en morceaux",NEGATIVE,ironie,ironie non perçue : « bravo » et « emballage » pèsent positif et « en morceaux » est hors du vocabulaire
+"Livraison lente et carton abîmé, mais le produit fonctionne parfaitement et je suis ravi",POSITIVE,avis mitigé,
+"Joli design et prix correct, sauf qu'il est tombé en panne le premier jour",NEGATIVE,avis mitigé,
+"Le film était captivant et les acteurs excellents",POSITIVE,autre domaine,
+"Le serveur était désagréable et le plat froid",NEGATIVE,autre domaine,
+"Chambre propre et personnel accueillant, séjour agréable",POSITIVE,autre domaine,
