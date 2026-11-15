@@ -43,8 +43,30 @@ def _interface(args: argparse.Namespace) -> int:
     page = Path(__file__).resolve().parents[1] / "ui" / "app.py"
     return subprocess.call([sys.executable, "-m", "streamlit", "run", str(page)])
 
+SOUS_COMMANDES = {"predict", "serve", "ui", "--version", "-h", "--help"}
+
+
+def _simple(argv: list[str]) -> int:
+    """Forme du manuel (TP 4) : sentiment "texte" [--json] ; code 2 si le texte est vide."""
+    from sentiment_app import predict
+
+    parser = argparse.ArgumentParser(prog="sentiment", description="Classe le sentiment d'un avis en français.")
+    parser.add_argument("texte", nargs="+", help="l'avis à classer")
+    parser.add_argument("--json", action="store_true", help="sortie JSON")
+    args = parser.parse_args(argv)
+    try:
+        r = predict(" ".join(args.texte))
+    except ValueError as e:
+        print(f"erreur : {e}", file=sys.stderr)
+        return 2
+    print(json.dumps(r, ensure_ascii=False) if args.json else f"{r['label']} (confiance {r['score']:.0%})")
+    return 0
+
 
 def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] not in SOUS_COMMANDES:
+        return _simple(argv)
     parser = argparse.ArgumentParser(prog="sentiment", description="Analyse de sentiment d'avis clients.")
     parser.add_argument("--version", action="version", version=f"sentiment-app {__version__}")
     commandes = parser.add_subparsers(dest="commande", required=True)

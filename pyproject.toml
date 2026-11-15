@@ -25,14 +25,14 @@ skip_empty = true
 
 # --- Packaging (TP6) : le dépôt devient un paquet installable ---------------------------------
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=69", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "sentiment-app"
-dynamic = ["version"]
+version = "1.0.0"
 description = "Analyse de sentiment d'avis clients : modèle, API et interface"
-readme = "README.md"
+readme = "README-PAQUET.md"
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.115,<0.116",
@@ -51,5 +51,5 @@ sentiment = "sentiment_app.cli:main"
 [tool.setuptools]
 packages = ["sentiment_app", "api", "ui"]   # ni les tests, ni les données, ni le modèle
 
-[tool.setuptools.dynamic]
-version = { attr = "sentiment_app.__version__" }
+[tool.setuptools.package-data]
+sentiment_app = ["modele/*.joblib"]

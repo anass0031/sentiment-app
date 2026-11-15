@@ -2,6 +2,19 @@
 
 Le numéro de version suit les TP : 0.N.0 à la fin du TP N. Chaque version publiée porte une étiquette Git `v0.N.0`.
 
+## [1.0.0] 
+
+### Ajouté
+- API : version `/v1` (`/v1/health`, `/v1/predict`, `/v1/modele`), protégée par clé d'API (en-tête `X-API-Key`) avec les rôles `client` et `admin` ; format d'erreur unique avec des codes stables (`NON_AUTHENTIFIE`, `ACCES_REFUSE`, `ENTREE_INVALIDE`...) ; CORS configurable par `CORS_ORIGINS` ; `/predict` conservée mais dépréciée (en-têtes `Deprecation` et `Link`).
+- Client web (`web/`) et ses 12 tests Node ; service Spring Boot de démonstration (`java/avis-service`).
+- Interface Streamlit : appelle `/v1` avec la clé `API_KEY` ; répartition des verdicts et distribution de la confiance pour un fichier d'avis.
+- Paquet : le modèle est embarqué dans la roue ; commande `sentiment "texte" [--json]` ; `from sentiment_app import predict` ; vérification du livrable par `scripts/verifier_livrable.py`.
+
+### Limites connues
+- Négation et ironie mal comprises (modèle sac de mots) : 3 avis du jeu d'or restent mal classés (xfail).
+- Le modèle ne se relit qu'avec scikit-learn 1.5.
+- `predict()` du paquet ne s'abstient pas : le seuil d'abstention de 0,60 n'existe que dans l'API.
+
 ## 0.6.0 (TP6) : le paquet
 
 - Pour celui qui installe : une roue `sentiment_app-0.6.0-py3-none-any.whl`, installable avec `pip install`, qui fournit la commande `sentiment` (`--version`, `predict`, `serve`, `ui`). Le modèle n'est pas dans la roue : la variable `SENTIMENT_MODELE` indique où il se trouve ; sans elle, un message clair et le code de sortie 1.

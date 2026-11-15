@@ -17,8 +17,12 @@ RACINE = Path(__file__).resolve().parents[1]
 
 
 def chemin_modele() -> Path:
-    """SENTIMENT_MODELE si elle est définie, sinon le modèle entraîné dans le dépôt."""
-    return Path(os.environ.get("SENTIMENT_MODELE") or RACINE / "models" / "sentiment.joblib")
+    """SENTIMENT_MODELE ; sinon le modèle du dépôt ; sinon celui embarqué dans la roue (TP 4)."""
+    if os.environ.get("SENTIMENT_MODELE"):
+        return Path(os.environ["SENTIMENT_MODELE"])
+    depot = RACINE / "models" / "sentiment.joblib"
+    embarque = Path(__file__).resolve().parent / "modele" / "sentiment.joblib"
+    return depot if depot.exists() or not embarque.exists() else embarque
 
 
 MODELE = chemin_modele()

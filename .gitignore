@@ -40,3 +40,7 @@ htmlcov/
 
 # TP5
 !data/avis_exemple.csv
+
+# TP 4 (manuel)
+sentiment_app/modele/*.joblib
+docs/livrable-tp4.txt

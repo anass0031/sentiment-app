@@ -28,7 +28,7 @@ def test_une_seule_source_pour_la_version():
     import sentiment_app
 
     assert re.fullmatch(r"\d+\.\d+\.\d+", sentiment_app.__version__)
-    assert lire_pyproject()["tool"]["setuptools"]["dynamic"]["version"]["attr"] == "sentiment_app.__version__"
+    assert lire_pyproject()["project"]["version"] == sentiment_app.__version__
 
 
 def test_l_api_ne_bricole_plus_le_chemin_de_python():
@@ -39,7 +39,8 @@ def test_l_api_ne_bricole_plus_le_chemin_de_python():
 
 def test_le_modele_se_place_ou_l_on_veut(monkeypatch, tmp_path):
     """Le modèle n'est pas dans le paquet : SENTIMENT_MODELE indique où il est."""
-    from sentiment_app import predict
+    import importlib
+    predict = importlib.import_module("sentiment_app.predict")
 
     monkeypatch.setenv("SENTIMENT_MODELE", str(tmp_path / "ailleurs.joblib"))
     assert predict.chemin_modele() == tmp_path / "ailleurs.joblib"
