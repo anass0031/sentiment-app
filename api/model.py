@@ -38,7 +38,7 @@ class SentimentClassifier:
         # Échoue aussi si le modèle connaît des étiquettes que le contrat ignore.
         inconnues = {str(c) for c in pipeline.classes_} - CORRESPONDANCE.keys()
         if inconnues:
-            raise ValueError(f"étiquettes inconnues du modèle : {sorted(inconnues)}")
+            raise ValueError(f"classes inconnues du contrat : {sorted(inconnues)}")
 
     def predict(self, text: str) -> Prediction:
         """Renvoie l'étiquette du contrat, la confiance et un aperçu du texte."""

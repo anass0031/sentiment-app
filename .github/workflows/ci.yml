@@ -9,7 +9,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - name: Environnement virtuel et dépendances
-        run: python -m venv .venv && . .venv/bin/activate && pip install pandas "scikit-learn==1.5.*" "pytest==8.3.*" "fastapi==0.115.*" "httpx==0.27.*" "uvicorn==0.30.*" "streamlit==1.39.*"
+        run: python -m venv .venv && . .venv/bin/activate && pip install pandas "scikit-learn==1.5.*" "pytest==8.3.*" "fastapi==0.115.*" "httpx==0.27.*" "uvicorn==0.30.*" "streamlit==1.39.*" "python-dotenv==1.0.*"
       - name: Diagnostic
         run: . .venv/bin/activate && python scripts/check_setup.py
       - name: Modèle de démonstration, pour les tests de l'API (TP3)
@@ -27,3 +27,20 @@ jobs:
           . .venv/bin/activate && python -m build --wheel
           python -m venv /tmp/roue && /tmp/roue/bin/pip install dist/*.whl
           cd /tmp && SENTIMENT_MODELE="$GITHUB_WORKSPACE/models/sentiment.joblib" /tmp/roue/bin/sentiment predict "Livraison rapide, produit conforme, très satisfait"
+  client-web:                         # TP 2 : la logique du client web, testée sans navigateur
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Tests du client web
+        run: node --test web/client.test.mjs
+
+  service-java:                       # section 2.7 : le client Spring Boot de l'API
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21", cache: maven }
+      - name: Compilation et tests
+        run: mvn -B -f java/avis-service/pom.xml package

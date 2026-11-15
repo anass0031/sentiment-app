@@ -1,6 +1,6 @@
 {
   "source": "demo",
-  "date": "2026-11-06",
+  "date": "2026-11-15",
   "n_train": 232,
   "n_test": 58,
   "f1_macro": 0.879,
