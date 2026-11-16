@@ -44,3 +44,6 @@ htmlcov/
 # TP 4 (manuel)
 sentiment_app/modele/*.joblib
 docs/livrable-tp4.txt
+
+installateur/build/
+installateur/Output/

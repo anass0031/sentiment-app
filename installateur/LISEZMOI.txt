@@ -1,0 +1,36 @@
+sentiment-app : classer le sentiment d'un avis client en francais
+==================================================================
+
+Ce dossier contient la commande "sentiment" et son propre Python : aucun autre
+logiciel n'est necessaire, et rien n'est telecharge.
+
+Utilisation (dans un NOUVEAU terminal, apres l'installation)
+------------------------------------------------------------
+
+  sentiment "Livraison rapide, tres satisfait"
+      positive (confiance 78%)
+
+  sentiment --json "Colis abime, service client injoignable"
+      {"label": "negative", "score": ...}
+
+  sentiment --version
+  sentiment --help
+
+Un texte vide renvoie le code de sortie 2.
+
+Limites
+-------
+
+- Modele "sac de mots" : la negation ("pas du tout conforme") et l'ironie
+  sont mal comprises ; un mot inconnu du vocabulaire est ignore.
+- La commande ne s'abstient jamais : une confiance sous 60 % merite une
+  verification humaine.
+- Seule la commande de prediction est livree : l'API (sentiment serve) et
+  l'interface (sentiment ui) demandent l'installation Python complete
+  (pip install sentiment_app-<version>-py3-none-any.whl).
+
+Desinstallation
+---------------
+
+Parametres > Applications > sentiment-app > Desinstaller.
+Le dossier est supprime et retire du PATH.
