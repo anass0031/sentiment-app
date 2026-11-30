@@ -1,0 +1,31 @@
+(.venv) PS C:\IA-DEV\sentiment-app> dvc params diff
+Path         Param         HEAD    workspace
+params.yaml  train.min_df  2       3
+(.venv) PS C:\IA-DEV\sentiment-app> dvc status
+train:
+	changed deps:
+		params.yaml:
+			modified:           train.min_df
+(.venv) PS C:\IA-DEV\sentiment-app> dvc repro
+'data\demo_reviews.csv.dvc' didn't change, skipping
+Stage 'prepare' didn't change, skipping
+Running stage 'train':
+> python src/train.py
+2026/11/30 17:57:56 WARNING mlflow.models.model: Model logged without a signature and input example. Please set `input_example` parameter when logging the model to auto infer the model signature.
+F1 macro (test) : 0.8205 | run MLflow : 2d619ec2d7554e7b8a9a3e56cd4607f2
+Updating lock file 'dvc.lock'
+
+To track the changes with git, run:
+
+	git add dvc.lock
+
+To enable auto staging, run:
+
+	dvc config core.autostage true
+Use `dvc push` to send your updates to remote storage.
+(.venv) PS C:\IA-DEV\sentiment-app> dvc metrics diff
+Path                 Metric           HEAD    workspace    Change
+models\metrics.json  accuracy         0.8718  0.8205       -0.0513
+models\metrics.json  f1_macro         0.8718  0.8205       -0.0513
+models\metrics.json  recall_negative  0.8947  0.8421       -0.0526
+(.venv) PS C:\IA-DEV\sentiment-app> 

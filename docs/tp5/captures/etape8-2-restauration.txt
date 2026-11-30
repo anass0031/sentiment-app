@@ -1,0 +1,23 @@
+(.venv) PS C:\IA-DEV\sentiment-app> git checkout params.yaml
+Updated 1 path from the index
+(.venv) PS C:\IA-DEV\sentiment-app> dvc repro
+'data\demo_reviews.csv.dvc' didn't change, skipping
+Stage 'prepare' didn't change, skipping
+Stage 'train' is cached - skipping run, checking out outputs
+Updating lock file 'dvc.lock'
+
+To track the changes with git, run:
+
+	git add dvc.lock
+
+To enable auto staging, run:
+
+	dvc config core.autostage true
+Use `dvc push` to send your updates to remote storage.
+(.venv) PS C:\IA-DEV\sentiment-app> dvc metrics show
+Path                 accuracy    f1_macro    n_test    n_train    recall_negative    seuil_f1    source
+models\metrics.json  0.8718      0.8718      39        153        0.8947             0.85        demo
+(.venv) PS C:\IA-DEV\sentiment-app> git status --short
+?? docs/tp5/captures/etape8-1-min-df-3.png
+?? docs/tp5/captures/etape8-1-min-df-3.txt
+(.venv) PS C:\IA-DEV\sentiment-app> 
