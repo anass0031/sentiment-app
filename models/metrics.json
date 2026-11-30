@@ -1,10 +1,9 @@
 {
   "source": "demo",
-  "date": "2026-11-15",
-  "n_train": 232,
-  "n_test": 58,
-  "f1_macro": 0.879,
-  "accuracy": 0.8793,
-  "recall_negative": 0.931,
+  "n_train": 153,
+  "n_test": 39,
+  "f1_macro": 0.7947,
+  "accuracy": 0.7949,
+  "recall_negative": 0.7895,
   "seuil_f1": 0.85
 }

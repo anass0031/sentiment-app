@@ -1,0 +1,49 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python src/prepare.py data/demo_reviews.csv
+    deps:
+    - path: data/demo_reviews.csv
+      hash: md5
+      md5: 02c2fbc7fef4364deeac586f9ce2a814
+      size: 24721
+    - path: src/prepare.py
+      hash: md5
+      md5: 0367aa872c13b21a90311eedebef6bff
+      size: 2054
+    params:
+      params.yaml:
+        prepare.seed: 42
+        prepare.test_size: 0.2
+    outs:
+    - path: data/prepared
+      hash: md5
+      md5: 4d0f32d58385cfcd50a54aa644c1578f.dir
+      size: 18631
+      nfiles: 2
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/prepared
+      hash: md5
+      md5: 4d0f32d58385cfcd50a54aa644c1578f.dir
+      size: 18631
+      nfiles: 2
+    - path: src/train.py
+      hash: md5
+      md5: efd4c10e325d94c1bee3e136ebb60ceb
+      size: 3660
+    params:
+      params.yaml:
+        train.min_df: 2
+        train.ngram_max: 2
+        train.seed: 42
+    outs:
+    - path: models/metrics.json
+      hash: md5
+      md5: 5ee1d060a50e33f0a6cd0ab07dcddbd3
+      size: 159
+    - path: models/sentiment.joblib
+      hash: md5
+      md5: 9b3e7ea0aecb76775f9d7196fb092f6c
+      size: 10353

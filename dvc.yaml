@@ -1,0 +1,28 @@
+# Pipeline DVC : deux étapes, prepare puis train.
+# Vérifier l'état avec `dvc dag` ; relancer avec `dvc repro`.
+stages:
+  prepare:
+    cmd: python src/prepare.py data/demo_reviews.csv
+    deps:
+      - src/prepare.py
+      - data/demo_reviews.csv
+    params:
+      - prepare.seed
+      - prepare.test_size
+    outs:
+      - data/prepared
+
+  train:
+    cmd: python src/train.py
+    deps:
+      - src/train.py
+      - data/prepared
+    params:
+      - train.seed
+      - train.ngram_max
+      - train.min_df
+    outs:
+      - models/sentiment.joblib
+    metrics:
+      - models/metrics.json:
+          cache: false

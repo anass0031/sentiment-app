@@ -1,0 +1,15 @@
+# TP5 : paramètres du pipeline DVC. Modifiables à la main ou avec `dvc exp run --set-param`.
+prepare:
+  seed: 42          # graine du découpage train/test
+  test_size: 0.2    # part du jeu de test (comme le train.py des TP précédents)
+
+train:
+  seed: 42          # graine de la régression logistique
+  ngram_max: 2      # taille maximale des n-grammes (1 = mots seuls, 2 = bigrammes inclus)
+  min_df: 2         # un terme doit apparaître dans au moins 2 avis
+
+promote:
+  model_name: sentiment  # nom dans le registre MLflow
+  alias: champion        # alias qui désigne la version servie
+  min_f1: 0.85           # même seuil que la porte de qualité (tests/test_model.py)
+  metric: f1_macro

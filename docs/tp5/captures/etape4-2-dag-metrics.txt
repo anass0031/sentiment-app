@@ -1,0 +1,25 @@
+(.venv) PS C:\IA-DEV\sentiment-app> dvc dag
++---------------------------+
+| data\demo_reviews.csv.dvc |
++---------------------------+
+              *
+              *
+              *
+         +---------+
+         | prepare |
+         +---------+
+              *
+              *
+              *
+          +-------+
+          | train |
+          +-------+
+(.venv) PS C:\IA-DEV\sentiment-app> dvc metrics show
+Path                 accuracy    f1_macro    n_test    n_train    recall_negative    seuil_f1    source
+models\metrics.json  0.7949      0.7947      39        153        0.7895             0.85        demo
+(.venv) PS C:\IA-DEV\sentiment-app> dvc repro
+'data\demo_reviews.csv.dvc' didn't change, skipping
+Stage 'prepare' didn't change, skipping
+Stage 'train' didn't change, skipping
+Data and pipelines are up to date.
+(.venv) PS C:\IA-DEV\sentiment-app> 

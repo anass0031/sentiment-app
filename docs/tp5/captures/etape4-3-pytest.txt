@@ -1,0 +1,40 @@
+(.venv) PS C:\IA-DEV\sentiment-app> pytest -q -p no:warnings
+...........................................................................x.FF................F...... [ 77%]
+...........F..................                                                                         [100%]
+================================================= FAILURES ==================================================
+____________________________________ test_pas_d_erreur_franche[ligne-15] ____________________________________
+[XPASS(strict)] ironie non perçue : « super » et « merci » pèsent plus que « retard »
+____________________________________ test_pas_d_erreur_franche[ligne-16] ____________________________________
+[XPASS(strict)] ironie non perçue : « bravo » et « emballage » pèsent positif et « en morceaux » est hors du vocabulaire
+________________________________________ test_f1_au_dessus_du_seuil _________________________________________
+
+    def test_f1_au_dessus_du_seuil():
+        metriques = lire_metriques()
+        f1 = metriques["f1_macro"]
+>       assert f1 >= SEUIL_F1, f"F1 macro {f1} sous le seuil {SEUIL_F1} : réentraînez ou améliorez le modèle"
+E       AssertionError: F1 macro 0.7947 sous le seuil 0.85 : réentraînez ou améliorez le modèle
+E       assert 0.7947 >= 0.85
+
+tests\test_model.py:45: AssertionError
+________________________________________ test_admin_accede_au_modele ________________________________________
+
+client = <starlette.testclient.TestClient object at 0x000001EBCFE081D0>
+
+    def test_admin_accede_au_modele(client):
+        r = client.get("/v1/modele", headers=entetes(CLE_ADMIN))
+        assert r.status_code == 200
+        corps = r.json()
+        assert corps["seuil_abstention"] == 0.60
+>       assert corps["metriques"]["f1_macro"] >= 0.85
+E       assert 0.7947 >= 0.85
+
+tests\test_v1.py:96: AssertionError
+========================================== short test summary info ==========================================
+SKIPPED [1] tests\test_paquet.py:17: paquet non installé : python scripts/verifier_livrable.py
+XFAIL tests/test_jeu_or.py::test_pas_d_erreur_franche[ligne-13] - sac de mots : « pas du tout » n'inverse rien et « conforme » pèse positif
+FAILED tests/test_jeu_or.py::test_pas_d_erreur_franche[ligne-15]
+FAILED tests/test_jeu_or.py::test_pas_d_erreur_franche[ligne-16]
+FAILED tests/test_model.py::test_f1_au_dessus_du_seuil - AssertionError: F1 macro 0.7947 sous le seuil 0.85...
+FAILED tests/test_v1.py::test_admin_accede_au_modele - assert 0.7947 >= 0.85
+4 failed, 127 passed, 1 skipped, 1 xfailed in 10.26s
+(.venv) PS C:\IA-DEV\sentiment-app> 
