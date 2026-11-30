@@ -1,0 +1,23 @@
+(.venv) PS C:\IA-DEV\sentiment-app> git add params.yaml dvc.yaml dvc.lock src\prepare.py src\promote.py src\train.py models\metrics.json .github\workflows\ci.yml docs\tp5\captures
+warning: in the working copy of '.github/workflows/ci.yml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/train.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'dvc.yaml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'params.yaml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/prepare.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/promote.py', LF will be replaced by CRLF the next time Git touches it
+(.venv) PS C:\IA-DEV\sentiment-app> git commit -m "TP5 : pipeline DVC prepare/train et suivi MLflow"
+[main eba47da] TP5 : pipeline DVC prepare/train et suivi MLflow
+ 14 files changed, 410 insertions(+), 72 deletions(-)
+ create mode 100644 docs/tp5/captures/etape4-1-dvc-repro.png
+ create mode 100644 docs/tp5/captures/etape4-1-dvc-repro.txt
+ create mode 100644 docs/tp5/captures/etape4-2-dag-metrics.png
+ create mode 100644 docs/tp5/captures/etape4-2-dag-metrics.txt
+ create mode 100644 docs/tp5/captures/etape4-3-pytest.png
+ create mode 100644 docs/tp5/captures/etape4-3-pytest.txt
+ create mode 100644 dvc.lock
+ create mode 100644 dvc.yaml
+ create mode 100644 params.yaml
+ create mode 100644 src/prepare.py
+ create mode 100644 src/promote.py
+(.venv) PS C:\IA-DEV\sentiment-app> git status --short
+(.venv) PS C:\IA-DEV\sentiment-app> 

@@ -1,0 +1,13 @@
+(.venv) PS C:\IA-DEV\sentiment-app> dvc exp show --only-changed
+ ───────────────────────────────────────────────────────────────────────────────────────────────
+  Experiment                 Created    f1_macro   accuracy   recall_negative   train.ngram_max
+ ───────────────────────────────────────────────────────────────────────────────────────────────
+  workspace                  -            0.8718     0.8718            0.8947   3
+  main                       05:40 PM     0.7947     0.7949            0.7895   2
+  ├── e00efd7 [braky-seam]   05:44 PM     0.8718     0.8718            0.8947   3
+  └── be3ff2b [beaut-bise]   05:44 PM     0.7692     0.7692            0.7895   1
+ ───────────────────────────────────────────────────────────────────────────────────────────────
+(.venv) PS C:\IA-DEV\sentiment-app> dvc params diff
+Path         Param            HEAD    workspace
+params.yaml  train.ngram_max  2       3
+(.venv) PS C:\IA-DEV\sentiment-app> 

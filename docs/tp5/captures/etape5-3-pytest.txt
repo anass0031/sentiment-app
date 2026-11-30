@@ -1,0 +1,8 @@
+(.venv) PS C:\IA-DEV\sentiment-app> pytest -q -p no:warnings
+...........................................................................x.......................... [ 77%]
+..............................                                                                         [100%]
+========================================== short test summary info ==========================================
+SKIPPED [1] tests\test_paquet.py:17: paquet non installé : python scripts/verifier_livrable.py
+XFAIL tests/test_jeu_or.py::test_pas_d_erreur_franche[ligne-13] - sac de mots : « pas du tout » n'inverse rien et « conforme » pèse positif
+131 passed, 1 skipped, 1 xfailed in 9.98s
+(.venv) PS C:\IA-DEV\sentiment-app> 

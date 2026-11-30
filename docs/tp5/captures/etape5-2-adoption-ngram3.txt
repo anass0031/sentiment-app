@@ -1,0 +1,12 @@
+(.venv) PS C:\IA-DEV\sentiment-app> Select-String -Path params.yaml -Pattern "ngram_max"
+
+params.yaml:8:  ngram_max: 3      # taille maximale des n-grammes (1 = mots seuls, 2 = bigrammes inclus)
+(.venv) PS C:\IA-DEV\sentiment-app> dvc repro
+'data\demo_reviews.csv.dvc' didn't change, skipping
+Stage 'prepare' didn't change, skipping
+Stage 'train' didn't change, skipping
+Data and pipelines are up to date.
+(.venv) PS C:\IA-DEV\sentiment-app> dvc metrics show
+Path                 accuracy    f1_macro    n_test    n_train    recall_negative    seuil_f1    source
+models\metrics.json  0.8718      0.8718      39        153        0.8947             0.85        demo
+(.venv) PS C:\IA-DEV\sentiment-app> 

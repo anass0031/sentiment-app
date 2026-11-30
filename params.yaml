@@ -5,7 +5,7 @@ prepare:
 
 train:
   seed: 42          # graine de la régression logistique
-  ngram_max: 2      # taille maximale des n-grammes (1 = mots seuls, 2 = bigrammes inclus)
+  ngram_max: 3      # taille maximale des n-grammes (1 = mots seuls, 2 = bigrammes inclus)
   min_df: 2         # un terme doit apparaître dans au moins 2 avis
 
 promote:
