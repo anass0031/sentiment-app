@@ -1,0 +1,3 @@
+(.venv) PS C:\IA-DEV\sentiment-app> python -c "from mlflow import MlflowClient; v = MlflowClient().get_model_version_by_alias('sentiment', 'champion'); print('sentiment@champion -> version', v.version, '| run', v.run_id)"
+sentiment@champion -> version 1 | run b7a357005f7b42a995341b9db22344ec
+(.venv) PS C:\IA-DEV\sentiment-app> 

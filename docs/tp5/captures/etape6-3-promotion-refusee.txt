@@ -1,0 +1,7 @@
+(.venv) PS C:\IA-DEV\sentiment-app> Select-String -Path params.yaml -Pattern "min_f1"
+
+params.yaml:14:  min_f1: 0.90          # même seuil que la porte de qualité (tests/test_model.py)
+(.venv) PS C:\IA-DEV\sentiment-app> python src\promote.py; echo "code de retour : $LASTEXITCODE"
+Refusé : F1 0.8718 < seuil 0.9 (run b7a357005f7b42a995341b9db22344ec)
+code de retour : 1
+(.venv) PS C:\IA-DEV\sentiment-app> 

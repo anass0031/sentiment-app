@@ -1,0 +1,8 @@
+(.venv) PS C:\IA-DEV\sentiment-app> git checkout params.yaml
+Updated 1 path from the index
+(.venv) PS C:\IA-DEV\sentiment-app> Select-String -Path params.yaml -Pattern "min_f1"
+
+params.yaml:14:  min_f1: 0.85           # même seuil que la porte de qualité (tests/test_model.py)
+(.venv) PS C:\IA-DEV\sentiment-app> dvc status
+Data and pipelines are up to date.
+(.venv) PS C:\IA-DEV\sentiment-app> 

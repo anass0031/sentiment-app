@@ -1,0 +1,6 @@
+(.venv) PS C:\IA-DEV\sentiment-app> $env:MLFLOW_TRACKING_URI = "sqlite:///mlflow.db"
+(.venv) PS C:\IA-DEV\sentiment-app> python src\promote.py
+Successfully registered model 'sentiment'.
+Created version '1' of model 'sentiment'.
+Promu : version 1 (F1 0.8718, run b7a357005f7b42a995341b9db22344ec)
+(.venv) PS C:\IA-DEV\sentiment-app> 
