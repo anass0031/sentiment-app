@@ -47,3 +47,9 @@ docs/livrable-tp4.txt
 
 installateur/build/
 installateur/Output/
+
+# TP5 : fichiers de contrôle de DVC (dans Git), pas les données
+!data/.gitignore
+!data/*.dvc
+!models/.gitignore
+data/prepared/
