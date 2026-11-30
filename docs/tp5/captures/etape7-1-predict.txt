@@ -1,0 +1,9 @@
+(.venv) PS C:\IA-DEV\sentiment-app> python src\predict.py "Le film est excellent, je recommande."
+positive (confiance 71%)
+(.venv) PS C:\IA-DEV\sentiment-app> python src\predict.py "Le service est décevant."
+positive (confiance 55%)
+(.venv) PS C:\IA-DEV\sentiment-app> python src\predict.py --registre "Le film est excellent, je recommande." "Le service est décevant." "Produit cassé à l'arrivée"
+positive	Le film est excellent, je recommande.
+positive	Le service est décevant.
+negative	Produit cassé à l'arrivée
+(.venv) PS C:\IA-DEV\sentiment-app> 
