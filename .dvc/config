@@ -1,0 +1,4 @@
+[core]
+    remote = monstockage
+['remote "monstockage"']
+    url = C:\dvc-remote
