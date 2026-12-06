@@ -1,0 +1,16 @@
+(.venv) PS C:\IA-DEV\sentiment-app> dvc repro
+'data\demo_reviews.csv.dvc' didn't change, skipping
+Stage 'prepare' didn't change, skipping
+Stage 'train' didn't change, skipping
+Data and pipelines are up to date.
+(.venv) PS C:\IA-DEV\sentiment-app> mlflow run . -e train -P ngram_max=3 --experiment-name sentiment-app --env-manager local
+F1 macro (test) : 0.8718 | run MLflow : fea675fe71414440b0c7a8c24c315b85
+2026/12/06 20:20:07 INFO mlflow.projects.utils: === Created directory C:\Users\ANASS\AppData\Local\Temp\tmp46tol_uw for downloading remote URIs passed to arguments of type 'path' ===
+2026/12/06 20:20:07 INFO mlflow.projects.backend.local: === Running command 'python src/train.py --ngram-max 3' in run with ID 'fea675fe71414440b0c7a8c24c315b85' === 
+2026/12/06 20:20:17 WARNING mlflow.models.model: Model logged without a signature and input example. Please set `input_example` parameter when logging the model to auto infer the model signature.
+2026/12/06 20:20:17 INFO mlflow.projects: === Run (ID 'fea675fe71414440b0c7a8c24c315b85') succeeded ===
+(.venv) PS C:\IA-DEV\sentiment-app> dvc status
+train:
+    changed outs:
+        modified:           models\sentiment.joblib
+(.venv) PS C:\IA-DEV\sentiment-app> 

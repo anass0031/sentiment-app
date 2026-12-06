@@ -1,0 +1,10 @@
+(.venv) PS C:\IA-DEV\sentiment-app> dvc checkout --force models/sentiment.joblib
+M       models\sentiment.joblib
+(.venv) PS C:\IA-DEV\sentiment-app> dvc status
+Data and pipelines are up to date.
+(.venv) PS C:\IA-DEV\sentiment-app> python -c "import mlflow; df = mlflow.search_runs(experiment_names=['sentiment-app'], order_by=['start_time DESC'], max_results=3); print(df[['run_id', 'tags.mlflow.runName', 'tags.mlflow.source.type', 'params.ngram_max', 'metrics.f1_macro']].to_string(index=False))"
+                          run_id tags.mlflow.runName tags.mlflow.source.type params.ngram_max  metrics.f1_macro
+fea675fe71414440b0c7a8c24c315b85      polite-cat-782                 PROJECT                3          0.871795
+c91e12c1cbfd40c494efdd01d02a5e05 tfidf-logreg-ngram3                   LOCAL                3          0.871795
+2d619ec2d7554e7b8a9a3e56cd4607f2 tfidf-logreg-ngram3                   LOCAL                3          0.820513
+(.venv) PS C:\IA-DEV\sentiment-app> 

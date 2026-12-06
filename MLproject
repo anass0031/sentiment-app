@@ -1,0 +1,7 @@
+name: sentiment-app
+python_env: python_env.yaml
+entry_points:
+  train:
+    parameters:
+      ngram_max: {type: int, default: 3}
+    command: "python src/train.py --ngram-max {ngram_max}"
