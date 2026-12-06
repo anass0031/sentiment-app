@@ -27,6 +27,9 @@ SEUIL_F1 = 0.85
 
 
 def construire_pipeline(ngram_max: int = 2, min_df: int = 2, seed: int = 42) -> Pipeline:
+    # TfidfVectorizer accepte ngram_range=(1, 0) sans erreur : on refuse la valeur dès ici.
+    if ngram_max < 1:
+        raise ValueError(f"ngram_max doit être >= 1 (reçu {ngram_max})")
     return Pipeline([
         ("tfidf", TfidfVectorizer(ngram_range=(1, ngram_max), min_df=min_df, sublinear_tf=True)),
         ("clf", LogisticRegression(max_iter=1000, class_weight="balanced", random_state=seed)),

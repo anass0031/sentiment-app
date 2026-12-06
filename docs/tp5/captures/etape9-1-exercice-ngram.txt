@@ -1,0 +1,9 @@
+(.venv) PS C:\IA-DEV\sentiment-app> python -c "from sklearn.feature_extraction.text import TfidfVectorizer; print(TfidfVectorizer(ngram_range=(1, 0)))"
+TfidfVectorizer(ngram_range=(1, 0))
+(.venv) PS C:\IA-DEV\sentiment-app> python -c "import sys; sys.path.insert(0, 'src'); from train import construire_pipeline; construire_pipeline(0, 2, 42)"
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\IA-DEV\sentiment-app\src\train.py", line 32, in construire_pipeline
+    raise ValueError(f"ngram_max doit être >= 1 (reçu {ngram_max})")
+ValueError: ngram_max doit être >= 1 (reçu 0)
+(.venv) PS C:\IA-DEV\sentiment-app> 

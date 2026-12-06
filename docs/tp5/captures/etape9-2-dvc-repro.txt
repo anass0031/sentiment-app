@@ -1,0 +1,25 @@
+(.venv) PS C:\IA-DEV\sentiment-app> dvc status
+train:
+    changed deps:
+        modified:           src\train.py
+(.venv) PS C:\IA-DEV\sentiment-app> dvc repro
+'data\demo_reviews.csv.dvc' didn't change, skipping
+Stage 'prepare' didn't change, skipping
+Running stage 'train':
+> python src/train.py
+F1 macro (test) : 0.8718 | run MLflow : c91e12c1cbfd40c494efdd01d02a5e05
+Updating lock file 'dvc.lock'
+
+To track the changes with git, run:
+
+    git add dvc.lock
+
+To enable auto staging, run:
+
+    dvc config core.autostage true
+Use `dvc push` to send your updates to remote storage.
+2026/12/06 20:18:44 WARNING mlflow.models.model: Model logged without a signature and input example. Please set `input_example` parameter when logging the model to auto infer the model signature.
+(.venv) PS C:\IA-DEV\sentiment-app> dvc metrics show
+Path                 accuracy    f1_macro    n_test    n_train    recall_negative    seuil_f1    source
+models\metrics.json  0.8718      0.8718      39        153        0.8947             0.85        demo
+(.venv) PS C:\IA-DEV\sentiment-app> 
