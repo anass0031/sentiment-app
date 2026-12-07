@@ -7,6 +7,10 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 
+# TP7 : les tests de l'API ne chargent pas le RAG (modèle d'embedding, index) à chaque démarrage.
+# Le RAG a ses propres tests (tests/test_rag.py) et test_tp7_branchement.py.
+os.environ.setdefault("RAG_ACTIVE", "0")
+
 
 @pytest.fixture(scope="session")
 def root() -> Path:

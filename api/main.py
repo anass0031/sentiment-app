@@ -8,6 +8,7 @@ Deux générations de routes cohabitent :
                              (/predict est marquée « dépréciée » : elle disparaîtra)
   /v1/health, /v1/predict... la version actuelle : clé d'API, rôles, format d'erreur unique
 """
+import importlib
 import logging
 import os
 from collections.abc import AsyncIterator
@@ -40,6 +41,10 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         logger.warning("Aucune clé dans API_KEYS : les routes /v1 protégées répondront 401")
     app.state.classifier = load_model()
     logger.info("Modèle chargé : %s ; %d clé(s) d'API", app.state.classifier.model_name, nb_cles)
+    if RAG_BRANCHE:
+        # TP7 : embeddings, index et client LLM créés une seule fois, à côté du modèle de sentiment
+        app.state.rag = importlib.import_module("rag.generate").RagPipeline()
+        logger.info("RAG prêt : routes /v1/rag")
     yield
     logger.info("Arrêt de l'API")
 
@@ -63,6 +68,28 @@ app.add_middleware(
     allow_headers=["Content-Type", "X-API-Key"],
 )
 app.include_router(v1.router)
+
+
+def brancher_rag(application: FastAPI) -> bool:
+    """TP7 : ajoute les routes /v1/rag si RAG_ACTIVE ne vaut pas 0 et si le RAG est installé.
+
+    Import dynamique : l'image Docker du TP6 (sans rag/, chromadb ni torch) et la CI démarrent
+    sans le RAG, au lieu de planter à l'import.
+    """
+    if os.environ.get("RAG_ACTIVE", "1") == "0":
+        logger.info("RAG désactivé (RAG_ACTIVE=0)")
+        return False
+    try:
+        routeur = importlib.import_module("api.rag_router").router
+        importlib.import_module("rag.generate")  # chromadb, sentence-transformers, openai
+    except ImportError as err:
+        logger.warning("RAG indisponible (%s) : routes /v1/rag non exposées", err)
+        return False
+    application.include_router(routeur)
+    return True
+
+
+RAG_BRANCHE = brancher_rag(app)
 
 # ---------------------------------------------------------------- erreurs
 CODES = {400: "REQUETE_INVALIDE", 401: "NON_AUTHENTIFIE", 403: "ACCES_REFUSE", 404: "INTROUVABLE",
