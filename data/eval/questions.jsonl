@@ -1,0 +1,15 @@
+{"question": "Quelle commande permet de télécharger le modèle de langage local ?", "sources": ["Chapitre4_support.md", "TP7_prerequis.md"], "sections": ["1.3", "3."], "mots_cles": ["ollama pull"], "hors_corpus": false}
+{"question": "Pourquoi le tout premier appel au modèle est-il lent ?", "sources": ["Chapitre4_support.md", "TP7_prerequis.md"], "sections": ["1.4", "1.6", "3.", "11."], "mots_cles": ["mémoire"], "hors_corpus": false}
+{"question": "Quels sont les avantages d'un modèle à poids ouverts exécuté en local ?", "sources": ["Chapitre4_support.md"], "sections": ["1.5", "1.2"], "mots_cles": [], "hors_corpus": false}
+{"question": "Que garantit le mode JSON et que ne garantit-il pas ?", "sources": ["Chapitre4_support.md"], "sections": ["2.2", "2.5"], "mots_cles": ["JSON"], "hors_corpus": false}
+{"question": "Que fait le code quand la sortie du modèle ne respecte pas le schéma ?", "sources": ["Chapitre4_support.md"], "sections": ["2.2", "2.3", "2.5", "2.6"], "mots_cles": ["relance"], "hors_corpus": false}
+{"question": "Pourquoi deux phrases sans mot commun peuvent-elles être proches ?", "sources": ["Chapitre4_support.md"], "sections": ["3.2", "3.3"], "mots_cles": [], "hors_corpus": false}
+{"question": "Quelle est la taille maximale d'un chunk dans le cours ?", "sources": ["Chapitre4_support.md"], "sections": ["3.2", "3.4", "3.7", "4.7"], "mots_cles": ["150"], "hors_corpus": false}
+{"question": "Pourquoi ChromaDB a-t-il été retenu plutôt que FAISS ?", "sources": ["Chapitre4_support.md"], "sections": ["3.5", "3.6"], "mots_cles": ["métadonnées"], "hors_corpus": false}
+{"question": "Dans quel cas le pipeline répond-il sans appeler le modèle de langage ?", "sources": ["Chapitre4_support.md"], "sections": ["4.2", "4.5", "4.7", "4.9", "6.3"], "mots_cles": ["seuil"], "hors_corpus": false}
+{"question": "Quelles données ne doivent jamais quitter la machine ?", "sources": ["Chapitre4_support.md"], "sections": ["5.5"], "mots_cles": [], "hors_corpus": false}
+{"question": "Quelle est la capitale de l'Australie ?", "sources": [], "sections": [], "mots_cles": [], "hors_corpus": true}
+{"question": "Comment configurer un Ingress Kubernetes pour l'API ?", "sources": [], "sections": [], "mots_cles": [], "hors_corpus": true}
+{"question": "Quelle note ai-je obtenue au TP3 ?", "sources": [], "sections": [], "mots_cles": [], "hors_corpus": true}
+{"question": "Quel est le prix d'un billet d'avion Casablanca-Paris ?", "sources": [], "sections": [], "mots_cles": [], "hors_corpus": true}
+{"question": "Combien de paramètres compte le modèle GPT-4 ?", "sources": [], "sections": [], "mots_cles": [], "hors_corpus": true}

@@ -53,3 +53,8 @@ installateur/Output/
 !data/*.dvc
 !models/.gitignore
 data/prepared/
+
+# TP7 : le corpus et le jeu d'évaluation sont versionnés, l'index vectoriel se régénère
+!data/corpus/
+!data/eval/
+data/chroma/

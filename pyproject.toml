@@ -14,10 +14,17 @@ python_version = "3.11"
 mypy_path = "src"            # pour que mypy trouve predict.py, importé par api/model.py
 check_untyped_defs = true
 warn_unused_ignores = true
+# TP7 : le RAG (chromadb, openai, torch) n'est pas installé dans la CI ; api/main.py le charge
+# dynamiquement s'il est présent. Ces deux fichiers sont testés en local par tests/test_rag.py.
+exclude = ["api/rag_main\\.py$", "api/rag_router\\.py$"]
 
 [[tool.mypy.overrides]]
 module = ["joblib", "joblib.*", "sklearn", "sklearn.*", "pandas", "pandas.*", "uvicorn", "uvicorn.*"]
 ignore_missing_imports = true
+
+[tool.coverage.run]
+# TP7 : routes du RAG, testées en local seulement (bibliothèques absentes de la CI).
+omit = ["api/rag_main.py", "api/rag_router.py"]
 
 [tool.coverage.report]
 show_missing = true
