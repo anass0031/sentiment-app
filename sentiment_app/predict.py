@@ -5,6 +5,7 @@ Usage :
   python src/predict.py "Livraison rapide, très satisfait"
   >>> from predict import predict ; predict("texte")
 """
+import logging
 import os
 import sys
 from functools import lru_cache
@@ -14,12 +15,15 @@ from typing import Any, TypedDict
 import joblib
 
 RACINE = Path(__file__).resolve().parents[1]
+logger = logging.getLogger("uvicorn.error")
 
 
 def chemin_modele() -> Path:
-    """SENTIMENT_MODELE ; sinon le modèle du dépôt ; sinon celui embarqué dans la roue (TP 4)."""
-    if os.environ.get("SENTIMENT_MODELE"):
-        return Path(os.environ["SENTIMENT_MODELE"])
+    """MODEL_PATH (conteneur, TP6 Docker), sinon SENTIMENT_MODELE (roue, TP6 paquet) ;
+    sinon le modèle du dépôt ; sinon celui embarqué dans la roue (TP 4)."""
+    for variable in ("MODEL_PATH", "SENTIMENT_MODELE"):
+        if os.environ.get(variable):
+            return Path(os.environ[variable])
     depot = RACINE / "models" / "sentiment.joblib"
     embarque = Path(__file__).resolve().parent / "modele" / "sentiment.joblib"
     return depot if depot.exists() or not embarque.exists() else embarque
@@ -41,9 +45,11 @@ def charger_modele() -> Any:
     if not MODELE.exists():
         raise FileNotFoundError(
             f"modèle introuvable : {MODELE}. Lancez python src/train.py, "
-            "ou indiquez son chemin dans la variable SENTIMENT_MODELE"
+            "ou indiquez son chemin dans la variable MODEL_PATH (ou SENTIMENT_MODELE)"
         )
-    return joblib.load(MODELE)
+    modele = joblib.load(MODELE)
+    logger.info("Modèle chargé depuis %s", MODELE)
+    return modele
 
 
 def predict(texte: str) -> Resultat:

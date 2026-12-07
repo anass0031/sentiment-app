@@ -1,0 +1,9 @@
+# Dépendances de l'API seule, pour l'image Docker (TP6).
+# requirements.txt garde tout l'environnement de développement (Streamlit, MLflow, DVC, SHAP...).
+# scikit-learn reste en 1.5 : c'est la version qui a entraîné models/sentiment.joblib.
+fastapi==0.115.*
+uvicorn[standard]==0.30.*
+pydantic==2.9.*
+scikit-learn==1.5.*
+joblib==1.4.*
+python-dotenv==1.0.*

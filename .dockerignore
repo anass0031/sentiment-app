@@ -1,0 +1,36 @@
+# Contrôle de version et environnements locaux
+.git
+.dvc
+.venv
+venv
+# Caches Python
+__pycache__
+*.pyc
+.pytest_cache
+# Secrets et configuration locale
+.env
+# Le modèle est monté en volume, les données et tests ne servent pas à l'exécution
+models/
+data/
+tests/
+# Fichiers de documentation et de déploiement
+*.md
+docs/
+etapes/
+docker-compose*.yml
+Dockerfile*
+# Propres à ce dépôt (TP précédents) : copie du modèle dans le paquet, suivi MLflow,
+# caches d'outils, roue et installateur Windows, autres clients
+sentiment_app/modele/
+mlflow.db
+mlruns/
+.hypothesis
+.mypy_cache
+.ruff_cache
+.coverage
+*.egg-info
+dist/
+installateur/
+java/
+web/
+notebooks/

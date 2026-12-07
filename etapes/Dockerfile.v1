@@ -1,0 +1,6 @@
+# Version 1 : naïve. Elle marche, mais chaque défaut est volontaire.
+FROM python:3.12-slim
+WORKDIR /app
+COPY . .
+RUN pip install -r requirements-api.txt
+CMD ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]

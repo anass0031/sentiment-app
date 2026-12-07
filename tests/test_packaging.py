@@ -48,6 +48,16 @@ def test_le_modele_se_place_ou_l_on_veut(monkeypatch, tmp_path):
     assert predict.chemin_modele() == MODELE
 
 
+def test_model_path_du_conteneur_est_prioritaire(monkeypatch, tmp_path):
+    """TP6 Docker : MODEL_PATH (fixé dans le Dockerfile et Compose) passe avant SENTIMENT_MODELE."""
+    import importlib
+    predict = importlib.import_module("sentiment_app.predict")
+
+    monkeypatch.setenv("SENTIMENT_MODELE", str(tmp_path / "roue.joblib"))
+    monkeypatch.setenv("MODEL_PATH", "/models/sentiment.joblib")
+    assert predict.chemin_modele() == Path("/models/sentiment.joblib")
+
+
 def test_commande_version(capsys):
     from sentiment_app import __version__, cli
 
