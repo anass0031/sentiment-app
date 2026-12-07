@@ -166,4 +166,4 @@ ou le gestionnaire de secrets de la plateforme (GitHub Actions secrets, Kubernet
 
 ## 6. Répartition du travail
 
-*À compléter : qui a fait quoi (l'énoncé demande au moins un commit par membre du binôme).*
+Travail réalisé seul : toutes les étapes, les mesures, les commits et ce rapport.
