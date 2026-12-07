@@ -13,3 +13,5 @@
 {"question": "Quelle note ai-je obtenue au TP3 ?", "sources": [], "sections": [], "mots_cles": [], "hors_corpus": true}
 {"question": "Quel est le prix d'un billet d'avion Casablanca-Paris ?", "sources": [], "sections": [], "mots_cles": [], "hors_corpus": true}
 {"question": "Combien de paramètres compte le modèle GPT-4 ?", "sources": [], "sections": [], "mots_cles": [], "hors_corpus": true}
+{"question": "Quelle commande lance l'ingestion du corpus dans l'index ?", "sources": ["Chapitre4_support.md"], "sections": ["4.3"], "mots_cles": ["rag.ingest"], "hors_corpus": false}
+{"question": "Quel score F1 a obtenu le modèle de sentiment au TP5 ?", "sources": [], "sections": [], "mots_cles": [], "hors_corpus": true}
