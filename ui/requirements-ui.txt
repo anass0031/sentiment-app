@@ -1,0 +1,5 @@
+# Dépendances de l'interface Streamlit seule, pour l'image Docker (TP6).
+streamlit==1.39.*
+pandas==2.2.*
+httpx==0.27.*
+python-dotenv==1.0.*
