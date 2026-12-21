@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-07",
+  "modele_llm": "qwen2.5:3b",
+  "seuil": 0.55,
+  "questions": 15,
+  "rappel_k": 1.0,
+  "exactitude_citations": 0.4,
+  "fidelite_mots_cles": 0.8,
+  "abstention_hors_corpus": 0.8
+}

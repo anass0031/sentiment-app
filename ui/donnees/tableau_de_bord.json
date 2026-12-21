@@ -1,0 +1,53 @@
+{
+  "exporte_le": "2026-12-21",
+  "modele": {
+    "source": "demo",
+    "n_train": 153,
+    "n_test": 39,
+    "f1_macro": 0.8718,
+    "accuracy": 0.8718,
+    "recall_negative": 0.8947,
+    "seuil_f1": 0.85
+  },
+  "version_champion": 1,
+  "essais": [
+    {
+      "ngram_max": 1,
+      "min_df": 2,
+      "runs": 1,
+      "champion": false,
+      "f1_macro": 0.7692
+    },
+    {
+      "ngram_max": 2,
+      "min_df": 2,
+      "runs": 1,
+      "champion": false,
+      "f1_macro": 0.7947
+    },
+    {
+      "ngram_max": 3,
+      "min_df": 2,
+      "runs": 3,
+      "champion": true,
+      "f1_macro": 0.8718
+    },
+    {
+      "ngram_max": 3,
+      "min_df": 3,
+      "runs": 1,
+      "champion": false,
+      "f1_macro": 0.8205
+    }
+  ],
+  "rag": {
+    "date": "2026-12-07",
+    "modele_llm": "qwen2.5:3b",
+    "seuil": 0.55,
+    "questions": 15,
+    "rappel_k": 1.0,
+    "exactitude_citations": 0.4,
+    "fidelite_mots_cles": 0.8,
+    "abstention_hors_corpus": 0.8
+  }
+}

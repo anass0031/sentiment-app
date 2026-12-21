@@ -2,6 +2,15 @@
 
 Le numéro de version suit les TP : 0.N.0 à la fin du TP N. Chaque version publiée porte une étiquette Git `v0.N.0`.
 
+## [Non publié]
+
+### Ajouté
+- Interface, onglet « Assistant du cours » : une question, la réponse du RAG, ses citations et les passages retrouvés. Sans RAG (image Docker), l'onglet l'indique.
+- Interface, onglet « Tableau de bord » : avis de la session, mesures du modèle, essais MLflow, évaluation du RAG. Données exportées par `scripts/exporter_tableau_de_bord.py`.
+
+### Modifié
+- Interface : un fichier d'avis déjà analysé n'est plus renvoyé à l'API à chaque action sur la page.
+
 ## [1.1.0] - 2026-12-21
 
 ### Ajouté

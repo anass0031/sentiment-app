@@ -1,4 +1,4 @@
-"""Interface Streamlit (TP5) : elle appelle l'API, jamais le modèle.
+"""Interface Streamlit (TP5, assistant et tableau de bord ajoutés après le TP7) : elle appelle l'API, jamais le modèle.
 
 Lancer, API déjà démarrée dans un autre terminal : streamlit run ui/app.py
 """
@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # pour importer ui
 import pandas as pd
 import streamlit as st
 
-from ui import client
+from ui import assistant, client, tableau_de_bord
 
 st.set_page_config(page_title="Analyse de sentiment")
 st.title("Analyse de sentiment des avis")
@@ -22,13 +22,17 @@ if etat.ok:
 else:
     st.error(etat.message)
 
-onglet_avis, onglet_lot = st.tabs(["Un avis", "Un fichier d'avis"])
+onglet_avis, onglet_lot, onglet_cours, onglet_bord = st.tabs(
+    ["Un avis", "Un fichier d'avis", "Assistant du cours", "Tableau de bord"])
+verdicts = st.session_state.setdefault("verdicts", [])  # avis saisis un par un
+lots = st.session_state.setdefault("lots", {})  # réponses déjà obtenues, par fichier déposé
 
 with onglet_avis:
     texte = st.text_area("Avis client")
     if st.button("Analyser"):
         reponse = client.predire(session, texte)
         if reponse.ok and reponse.label is not None and reponse.score is not None:
+            verdicts.append(reponse.label)
             st.metric(client.VERDICTS[reponse.label], f"{reponse.score:.0%}")
             if reponse.label == "INDETERMINE":
                 st.info("La confiance est sous le seuil d'abstention : un humain doit trancher.")
@@ -44,7 +48,14 @@ with onglet_lot:
         if "text" not in avis.columns:
             st.error("Colonne text absente du fichier.")
         else:
-            reponses = client.predire_lot(session, avis["text"].astype(str).tolist())
+            # Streamlit relance toute la page à chaque action : on ne rappelle pas l'API pour un
+            # fichier déjà analysé, sauf si une panne a empêché de répondre.
+            if fichier.file_id not in lots:
+                reponses = client.predire_lot(session, avis["text"].astype(str).tolist())
+                if not any(r.message in client.PANNES for r in reponses):
+                    lots[fichier.file_id] = reponses
+            else:
+                reponses = lots[fichier.file_id]
             avis["verdict"] = [client.VERDICTS[r.label] if r.ok and r.label else r.message for r in reponses]
             avis["confiance"] = [r.score for r in reponses]
             st.dataframe(avis, use_container_width=True)
@@ -57,3 +68,9 @@ with onglet_lot:
             st.caption("Sous 0,6 : avis renvoyés à un humain.")
             st.download_button("Télécharger les résultats", avis.to_csv(index=False),
                                file_name="resultats.csv", mime="text/csv")
+
+with onglet_cours:
+    assistant.afficher(session)
+
+with onglet_bord:
+    tableau_de_bord.afficher(verdicts + [r.label for lot in lots.values() for r in lot if r.ok and r.label])

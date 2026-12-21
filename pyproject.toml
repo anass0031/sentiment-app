@@ -61,3 +61,4 @@ packages = ["sentiment_app", "api", "ui"]   # ni les tests, ni les données, ni 
 
 [tool.setuptools.package-data]
 sentiment_app = ["modele/*.joblib"]
+ui = ["donnees/*.json"]     # mesures affichées par le tableau de bord
