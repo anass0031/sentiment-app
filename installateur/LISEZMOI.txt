@@ -8,7 +8,7 @@ Utilisation (dans un NOUVEAU terminal, apres l'installation)
 ------------------------------------------------------------
 
   sentiment "Livraison rapide, tres satisfait"
-      positive (confiance 78%)
+      positive (confiance 60%)
 
   sentiment --json "Colis abime, service client injoignable"
       {"label": "negative", "score": ...}

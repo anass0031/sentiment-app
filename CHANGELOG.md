@@ -2,7 +2,7 @@
 
 Le numéro de version suit les TP : 0.N.0 à la fin du TP N. Chaque version publiée porte une étiquette Git `v0.N.0`.
 
-## [Non publié]
+## [1.2.0] - 2026-12-21
 
 ### Ajouté
 - Interface, onglet « Assistant du cours » : une question, la réponse du RAG, ses citations et les passages retrouvés. Sans RAG (image Docker), l'onglet l'indique.

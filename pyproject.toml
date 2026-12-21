@@ -37,7 +37,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sentiment-app"
-version = "1.1.0"
+version = "1.2.0"
 description = "Analyse de sentiment d'avis clients : modèle, API et interface"
 readme = "README-PAQUET.md"
 requires-python = ">=3.11"
