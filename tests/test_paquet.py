@@ -28,7 +28,7 @@ def test_importe_depuis_le_paquet_installe():
 
 
 def test_version_lue_dans_les_metadonnees():
-    assert sentiment_app.__version__ == "1.0.0"
+    assert sentiment_app.__version__ == "1.1.0"
 
 
 def test_modele_embarque_dans_la_roue():

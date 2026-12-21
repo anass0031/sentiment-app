@@ -2,6 +2,17 @@
 
 Le numéro de version suit les TP : 0.N.0 à la fin du TP N. Chaque version publiée porte une étiquette Git `v0.N.0`.
 
+## [1.1.0] - 2026-12-21
+
+### Ajouté
+- Modèle : réentraîné par le pipeline DVC avec des n-grammes de 1 à 3 (F1 macro 0,8718 sur le jeu de démonstration) ; c'est la version `champion` du registre MLflow (TP5).
+- Emplacement du modèle réglable par `MODEL_PATH`, prioritaire sur `SENTIMENT_MODELE` ; son chemin est écrit dans le journal au chargement (TP6 Docker).
+- Images Docker de l'API et de l'interface, `docker-compose.yml` (dépôt seulement, TP6 Docker).
+- Routes `/v1/rag`, facultatives : exposées seulement si le RAG du dépôt est installé et si `RAG_ACTIVE` ne vaut pas 0 (TP7). Le RAG n'est pas livré dans la roue ni dans l'installateur.
+
+### Corrigé
+- `python-dotenv` manquait dans les dépendances du paquet : `sentiment serve` échouait après un `pip install` dans un environnement neuf.
+
 ## [1.0.0] 
 
 ### Ajouté
